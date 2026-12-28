@@ -1,0 +1,20 @@
+CLOUDINARY CONFIGURATION FIX
+
+1. Open the folder containing manage.py.
+2. Copy .env.example to a new file named .env in that same folder.
+3. In .env, replace the PRIMARY API KEY and PRIMARY API SECRET with the
+   credentials from the existing Cloudinary account (cloud name defaults to
+   ddpphe1uv, but verify it in the Cloudinary dashboard).
+4. Fill in all three SECONDARY values from the second Cloudinary account.
+5. Save .env and completely stop/restart the Django development server.
+
+The .env loader is included in Startech/settings.py. Values already supplied
+by the hosting environment take precedence over .env.
+
+Do not put quotes around values unless needed, and do not share or commit .env.
+The primary API key and secret cannot be recovered from the cloud name; obtain
+them from the Cloudinary dashboard.
+
+If the primary account is full or temporarily unavailable, uploads fall back
+to the secondary account. Invalid credentials and invalid files are not
+silently treated as quota/network failures.

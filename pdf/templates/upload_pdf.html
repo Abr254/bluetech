@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e91e83">
+    <title>Upload Post | Startech</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        :root {
+            --pink: #e91e83;
+            --pink-dark: #cf126f;
+            --pink-light: #fff0f8;
+            --text: #202033;
+            --muted: #77778b;
+            --border: #eee5ec;
+            --background: #fff8fc;
+            --white: #fff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--background);
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,.97);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 3px 14px rgba(40,20,35,.035);
+        }
+
+        .header-inner {
+            width: min(1100px, 100%);
+            min-height: 68px;
+            margin: auto;
+            padding: 0 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            white-space: nowrap;
+        }
+
+        .brand-icon { color: var(--pink); font-size: 25px; }
+        .brand span:last-child span { color: var(--pink); }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 7px;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap:16px;
+            padding:auto;
+            border-radius: 10px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 650;
+            white-space: nowrap;
+            transition: background .18s ease, color .18s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--pink);
+            background: var(--pink-light);
+            text-decoration: none;
+        }
+
+        .nav-link i { font-size: 14px; }
+
+        .page {
+            width: min(760px, 100%);
+            margin: 42px auto;
+            padding: 0 20px;
+        }
+
+        .page-intro { margin: 0 0 20px; }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--pink-dark);
+            background: var(--pink-light);
+            padding: 7px 11px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .2px;
+        }
+
+        .page-intro h1 {
+            margin: 13px 0 7px;
+            font-size: clamp(25px, 4vw, 31px);
+            line-height: 1.2;
+            letter-spacing: -1px;
+            font-weight: 800;
+        }
+
+        .page-intro p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .form-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 8px 30px rgba(40,20,35,.045);
+        }
+
+        .form-section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 22px;
+            font-size: 15px;
+            font-weight: 750;
+        }
+
+        .form-section-title i {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            color: var(--pink);
+            background: var(--pink-light);
+            border-radius: 10px;
+        }
+
+        .form-group { margin-bottom: 22px; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #393849;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .form-control,
+        .form-group input:not([type="checkbox"]):not([type="radio"]),
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            max-width: 100%;
+            min-height: 44px;
+            padding: 11px 13px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #fffafd;
+            color: var(--text);
+            font: inherit;
+            font-size: 13px;
+            outline: none;
+            box-shadow: none;
+        }
+
+        .form-group textarea { min-height: 145px; resize: vertical; }
+
+        .form-control:focus,
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--pink);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(233,30,131,.08);
+        }
+
+        .form-group input[type="file"] {
+            min-height: auto;
+            padding: 10px;
+            background: #fffafd;
+        }
+
+        .form-group p { margin: 0 0 13px; }
+        .form-group p:last-child { margin-bottom: 0; }
+        .form-group p label { margin-bottom: 7px; }
+
+        .field-help {
+            display: block;
+            margin-top: 7px;
+            color: #9691a0;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .text-danger {
+            margin: 8px 0 0;
+            padding-left: 18px;
+            color: #c62855;
+            font-size: 12px;
+        }
+
+        .form-divider {
+            height: 1px;
+            margin: 24px 0;
+            background: var(--border);
+            border: 0;
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 26px;
+        }
+
+        .btn {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 0 18px;
+            border: 1px solid transparent;
+            border-radius: 11px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .18s ease, border-color .18s ease;
+        }
+
+        .btn-primary {
+            color: #fff;
+            background: var(--pink);
+            border-color: var(--pink);
+        }
+        .btn-primary:hover {
+            color: #fff;
+            background: var(--pink-dark);
+            border-color: var(--pink-dark);
+        }
+
+        .btn-secondary {
+            color: #5f5a68;
+            background: #fff;
+            border-color: var(--border);
+        }
+        .btn-secondary:hover {
+            color: var(--pink-dark);
+            background: var(--pink-light);
+            border-color: #f4c7df;
+        }
+
+        .footer {
+            padding: 22px 15px;
+            text-align: center;
+            color: #9993a0;
+            font-size: 11px;
+        }
+
+        @media (max-width: 700px) {
+            .header-inner {
+                min-height: auto;
+                padding: 13px 15px 9px;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 9px;
+            }
+            .brand { font-size: 21px; }
+            .nav-links {
+                width: 100%;
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 3px;
+                scrollbar-width: none;
+            }
+            .nav-links::-webkit-scrollbar { display: none; }
+            .nav-link { padding:6px 9px; font-size: 11px; }
+            .page { margin: 27px auto; padding: 0 13px; }
+            .form-card { padding: 20px 16px; border-radius: 15px; }
+        }
+
+        @media (max-width: 380px) {
+            .nav-link { gap: 6px; padding:auto; font-size: 10px; }
+            .form-actions { align-items: stretch; flex-direction: column-reverse; }
+            .form-actions .btn { width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="{% url 'home' %}" class="brand">
+            <span class="brand-icon"><i class="fas fa-comment-dots"></i></span>
+            <span>Star<span>tech</span></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="{% url 'member' %}" class="nav-link">
+                <i class="fas fa-users"></i> Users
+            </a>
+            <a href="{% url 'list_files' %}" class="nav-link">
+                <i class="fas fa-folder-open"></i> Docs
+            </a>
+            <a href="{% url 'video_list' %}" class="nav-link">
+                <i class="fas fa-video"></i> Tutorials
+            </a>
+            <a href="{% url 'create_post' %}" class="nav-link active" aria-current="page">
+                <i class="fas fa-plus-circle"></i> Create Post
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main class="page">
+    <div class="page-intro">
+        <span class="eyebrow"><i class="fas fa-pen"></i> COMMUNITY</span>
+        <h1>Create a post</h1>
+        <p>Share an update, upload media, or add a code sample to the Startech community.</p>
+    </div>
+
+    <section class="form-card">
+        <h2 class="form-section-title">
+            <i class="fas fa-edit"></i>
+            Post details
+        </h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="content">Post content</label>
+                {{ post_form.content }}
+                {% if post_form.content.errors %}
+                    <ul class="text-danger">
+                        {% for error in post_form.content.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+                <small class="field-help">Write the message or information you want to share.</small>
+            </div>
+
+            <hr class="form-divider">
+
+            <div class="form-group">
+                <label>Upload media <span style="font-weight:400;color:#9691a0;">(optional)</span></label>
+                {{ media_form.as_p }}
+                <small class="field-help">Add an image or other supported media file, if needed.</small>
+            </div>
+
+            <div class="form-group">
+                <label>Add a code sample <span style="font-weight:400;color:#9691a0;">(optional)</span></label>
+                {{ code_form.as_p }}
+                <small class="field-help">Share code that may help explain your post.</small>
+            </div>
+
+            <div class="form-actions">
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    Publish Post <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer class="footer">
+    © <span id="year"></span> Startech. All rights reserved.
+</footer>
+
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

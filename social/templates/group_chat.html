@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e91e83">
+    <title>{{ group.name }} | Startech</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --pink: #e91e83;
+            --pink-dark: #cf126f;
+            --pink-light: #fff0f8;
+            --text: #17172f;
+            --muted: #77778b;
+            --border: #eee5ec;
+            --white: #fff;
+            --background: #fff8fc;
+            --top-height: 124px;
+            --composer-height: 126px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        /* BRAND HEADER */
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 62px;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            z-index: 1002;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            white-space: nowrap;
+        }
+
+        .brand-icon {
+            color: var(--pink);
+            font-size: 25px;
+        }
+
+        .brand span:last-child span {
+            color: var(--pink);
+        }
+
+        .header-label {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* RESPONSIVE NAVIGATION */
+
+        .navigation {
+            position: fixed;
+            top: 62px;
+            left: 0;
+            right: 0;
+            height: 62px;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            z-index: 1001;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: clamp(5px, 1.2vw, 14px);
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            width: 100%;
+            scrollbar-width: none;
+        }
+
+        .nav-links::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(6px, 0.8vw, 10px);
+            padding: clamp(9px, 1vw, 13px)
+                     clamp(10px, 1.3vw, 17px);
+            border-radius: 10px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: clamp(11px, 1vw, 13px);
+            font-weight: 600;
+            white-space: nowrap;
+            flex: 0 0 auto;
+        }
+
+        .nav-link:hover {
+            background: var(--pink-light);
+            color: var(--pink);
+        }
+
+        .nav-link i {
+            font-size: clamp(13px, 1.3vw, 17px);
+            width: 18px;
+            text-align: center;
+            flex-shrink: 0;
+            position: static;
+            transform: none;
+            animation: none;
+        }
+
+        /* CHAT LAYOUT */
+
+        .chat-wrapper {
+            position: fixed;
+            top: var(--top-height);
+            bottom: var(--composer-height);
+            left: 0;
+            right: 0;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 15px 20px 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .chat-header {
+            flex: 0 0 auto;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px 16px 0 0;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .group-avatar {
+            width: 42px;
+            height: 42px;
+            flex: 0 0 42px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--pink-light);
+            color: var(--pink);
+            font-size: 19px;
+        }
+
+        .group-info h1 {
+            font-size: 16px;
+            font-weight: 750;
+            margin-bottom: 3px;
+        }
+
+        .group-info p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* MESSAGE HISTORY */
+
+        .messages-container {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            padding: 18px 22px;
+            background: #fffafd;
+            border-left: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+        }
+
+        .messages-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .message-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 12px rgba(30, 20, 40, .025);
+        }
+
+        .message-user {
+            color: var(--pink-dark);
+            font-size: 13px;
+            font-weight: 750;
+            margin-bottom: 7px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .message-user i {
+            color: #f18aba;
+        }
+
+        .message-content {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #343449;
+            overflow-wrap: anywhere;
+        }
+
+        .message-time {
+            display: block;
+            margin-top: 10px;
+            color: #aaa3ad;
+            font-size: 11px;
+        }
+
+        /* UNIFORM MEDIA BOX */
+
+        .media {
+            width: 100%;
+            max-width: 100%;
+            aspect-ratio: 16 / 9;
+            margin-top: 14px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #f5f1f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .media img,
+        .media video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: none;
+            object-fit: contain;
+            border-radius: 0;
+            background: transparent;
+        }
+
+        .media-caption {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 9px;
+            overflow-wrap: anywhere;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            text-align: center;
+            padding: 55px 20px;
+            color: var(--muted);
+        }
+
+        .empty-state i {
+            font-size: 40px;
+            color: #f3a4ce;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            font-size: 17px;
+            color: var(--text);
+            margin-bottom: 7px;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+        }
+
+        /* FIXED MESSAGE COMPOSER */
+
+        .composer {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            min-height: var(--composer-height);
+            z-index: 1003;
+            background: white;
+            border-top: 1px solid var(--border);
+            padding: 13px max(5%, 16px) max(12px, env(safe-area-inset-bottom));
+            box-shadow: 0 -5px 20px rgba(30, 20, 40, .035);
+        }
+
+        .composer-inner {
+            width: 100%;
+            max-width: 1060px;
+            margin: 0 auto;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .message-input {
+            flex: 1;
+            min-width: 0;
+            min-height: 47px;
+            max-height: 110px;
+            resize: vertical;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 13px 15px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            color: var(--text);
+            background: #fffafd;
+        }
+
+        .message-input:focus {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(233, 30, 131, .08);
+        }
+
+        .message-input::placeholder {
+            color: #aaa4af;
+        }
+
+        .upload-button,
+        .send-button {
+            height: 47px;
+            min-width: 47px;
+            flex: 0 0 auto;
+            border: none;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            transition: none;
+            transform: none;
+            animation: none;
+        }
+
+        .upload-button {
+            background: var(--pink-light);
+            color: var(--pink);
+        }
+
+        .upload-button:hover {
+            background: #fbd9ec;
+        }
+
+        .send-button {
+            padding: 0 20px;
+            gap: 9px;
+            background: var(--pink);
+            color: white;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .send-button:hover {
+            background: var(--pink-dark);
+        }
+
+        .send-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .upload-button i,
+        .send-button i {
+            position: static;
+            transform: none;
+            animation: none;
+        }
+
+        .file-info {
+            display: none;
+            width: 100%;
+            max-width: 1060px;
+            margin: 0 auto 8px;
+            font-size: 12px;
+            color: var(--pink-dark);
+            overflow-wrap: anywhere;
+        }
+
+        .file-info.visible {
+            display: block;
+        }
+
+        .composer-hint {
+            width: 100%;
+            max-width: 1060px;
+            margin: 7px auto 0;
+            font-size: 11px;
+            color: #aaa3ad;
+        }
+
+        .footer {
+            display: none;
+        }
+
+        /* TABLET AND MOBILE */
+
+        @media (max-width: 650px) {
+
+            :root {
+                --top-height: 112px;
+                --composer-height: 112px;
+            }
+
+            .header {
+                height: 56px;
+                padding: 0 15px;
+            }
+
+            .brand {
+                font-size: 21px;
+            }
+
+            .brand-icon {
+                font-size: 23px;
+            }
+
+            .header-label {
+                display: none;
+            }
+
+            .navigation {
+                top: 56px;
+                height: 56px;
+                padding: 0 9px;
+            }
+
+            .nav-links {
+                gap: 4px;
+            }
+
+            .nav-link {
+                padding: 9px 11px;
+                font-size: 11px;
+                gap: 6px;
+            }
+
+            .nav-link i {
+                font-size: 14px;
+                width: 16px;
+            }
+
+            .chat-wrapper {
+                padding: 9px 8px 0;
+            }
+
+            .chat-header {
+                padding: 11px 13px;
+            }
+
+            .group-avatar {
+                width: 37px;
+                height: 37px;
+                flex-basis: 37px;
+            }
+
+            .group-info h1 {
+                font-size: 14px;
+            }
+
+            .group-info p {
+                font-size: 11px;
+            }
+
+            .messages-container {
+                padding: 12px 10px;
+            }
+
+            .message-card {
+                padding: 13px;
+                margin-bottom: 10px;
+            }
+
+            .message-content {
+                font-size: 13px;
+            }
+
+            .media {
+                aspect-ratio: 16 / 9;
+            }
+
+            .composer {
+                min-height: var(--composer-height);
+                padding: 10px 10px max(10px, env(safe-area-inset-bottom));
+            }
+
+            .composer-inner {
+                gap: 7px;
+            }
+
+            .send-button {
+                padding: 0 14px;
+            }
+
+            .send-button span {
+                display: none;
+            }
+
+            .message-input {
+                font-size: 13px;
+            }
+
+            .composer-hint {
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 360px) {
+
+            .nav-link {
+                padding: 8px 9px;
+                font-size: 10px;
+                gap: 5px;
+            }
+
+            .nav-link i {
+                font-size: 13px;
+                width: 14px;
+            }
+
+            .composer-hint {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <a href="{% url 'home' %}" class="brand">
+        <span class="brand-icon">
+            <i class="fas fa-comment-dots"></i>
+        </span>
+
+        <span>Star<span>tech</span></span>
+    </a>
+
+    <div class="header-label">
+        <i class="fas fa-comments"></i>
+        Community Chat
+    </div>
+
+</header>
+
+<nav class="navigation" aria-label="Main navigation">
+
+    <div class="nav-links">
+
+        <a href="{% url 'home' %}" class="nav-link">
+            <i class="fas fa-home"></i>
+            Home
+        </a>
+
+        <a href="{% url 'create_post' %}" class="nav-link">
+            <i class="fas fa-plus-circle"></i>
+            Create Post
+        </a>
+
+        <a href="{% url 'list_files' %}" class="nav-link">
+            <i class="fas fa-images"></i>
+            Recovery Images
+        </a>
+
+        <a href="{% url 'video_list' %}" class="nav-link">
+            <i class="fas fa-video"></i>
+            Video Tutorials
+        </a>
+
+    </div>
+
+</nav>
+
+<main class="chat-wrapper">
+
+    <div class="chat-header">
+
+        <div class="group-avatar">
+            <i class="fas fa-users"></i>
+        </div>
+
+        <div class="group-info">
+            <h1>{{ group.name }}</h1>
+            <p>Startech community conversation</p>
+        </div>
+
+    </div>
+
+    <section class="messages-container"
+             id="messagesContainer"
+             aria-label="Message history">
+
+        <ul class="messages-list">
+
+            {% for message in messages %}
+
+                <li class="message-card">
+
+                    <div class="message-user">
+                        <i class="fas fa-user-circle"></i>
+                        {{ message.user.username }}
+                    </div>
+
+                    {% if message.content %}
+
+                        <p class="message-content">
+                            {{ message.content|linebreaksbr }}
+                        </p>
+
+                    {% endif %}
+
+                    <small class="message-time">
+                        <i class="far fa-clock"></i>
+                        {{ message.created_at }}
+                    </small>
+
+                    {% if message.media %}
+
+                        <div class="media">
+
+                            {% if message.is_video %}
+
+                                <video controls preload="metadata">
+                                    <source src="{{ message.media }}"
+                                            type="video/mp4">
+
+                                    Your browser does not support video playback.
+                                </video>
+
+                            {% else %}
+
+                                <img src="{{ message.media }}"
+                                     alt="Message attachment"
+                                     loading="lazy">
+
+                            {% endif %}
+
+                        </div>
+
+                        {% if message.caption %}
+
+                            <p class="media-caption">
+                                {{ message.caption }}
+                            </p>
+
+                        {% endif %}
+
+                    {% endif %}
+
+                </li>
+
+            {% empty %}
+
+                <li class="empty-state">
+
+                    <i class="far fa-comments"></i>
+
+                    <h3>Start the conversation</h3>
+
+                    <p>
+                        There are no messages here yet.
+                        Send the first message!
+                    </p>
+
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </section>
+
+</main>
+
+<form method="post"
+      enctype="multipart/form-data"
+      class="composer"
+      id="messageForm">
+
+    {% csrf_token %}
+
+    <div class="file-info" id="fileInfo">
+
+        <i class="fas fa-paperclip"></i>
+
+        <span id="fileName"></span>
+
+    </div>
+
+    <div class="composer-inner">
+
+        <textarea
+            name="content"
+            class="message-input"
+            id="messageContent"
+            placeholder="Write a message..."
+            rows="1"
+            aria-label="Write a message"></textarea>
+
+        <input
+            type="file"
+            name="media"
+            id="mediaInput"
+            accept="image/*,video/*"
+            hidden>
+
+        <button
+            type="button"
+            class="upload-button"
+            id="uploadButton"
+            aria-label="Attach a file"
+            title="Attach image or video">
+
+            <i class="fas fa-paperclip"></i>
+
+        </button>
+
+        <button
+            type="submit"
+            class="send-button"
+            id="sendButton">
+
+            <span>Send</span>
+
+            <i class="fas fa-paper-plane"></i>
+
+        </button>
+
+    </div>
+
+    <p class="composer-hint">
+        Share a message, image or video with your group.
+    </p>
+
+</form>
+
+<footer class="footer">
+    © <span id="year"></span> Startech. All rights reserved.
+</footer>
+
+<script>
+
+    const messagesContainer =
+        document.getElementById('messagesContainer');
+
+    const mediaInput =
+        document.getElementById('mediaInput');
+
+    const uploadButton =
+        document.getElementById('uploadButton');
+
+    const fileInfo =
+        document.getElementById('fileInfo');
+
+    const fileName =
+        document.getElementById('fileName');
+
+    const messageForm =
+        document.getElementById('messageForm');
+
+    const messageContent =
+        document.getElementById('messageContent');
+
+    const sendButton =
+        document.getElementById('sendButton');
+
+
+    function scrollToLatest() {
+
+        if (messagesContainer) {
+            messagesContainer.scrollTop = 0;
+        }
+
+    }
+
+
+    window.addEventListener('load', scrollToLatest);
+
+
+    uploadButton.addEventListener('click', function () {
+
+        mediaInput.click();
+
+    });
+
+
+    mediaInput.addEventListener('change', function () {
+
+        if (this.files && this.files.length > 0) {
+
+            fileName.textContent = this.files[0].name;
+
+            fileInfo.classList.add('visible');
+
+        } else {
+
+            fileInfo.classList.remove('visible');
+
+            fileName.textContent = '';
+
+        }
+
+    });
+
+
+    messageForm.addEventListener('submit', function

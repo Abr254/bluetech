@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Web Tutorials | Startech</title>
+
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #b92b65;
+            --pink-dark: #96204f;
+            --pink-light: #fff0f5;
+            --background: #f7f7f8;
+            --text: #282829;
+            --muted: #777;
+            --border: #e8e8e8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding-top: 82px;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        /* Fixed navigation */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 68px;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-inner {
+            width: 100%;
+            max-width: 1150px;
+            margin: auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            color: var(--pink);
+            font-size: 24px;
+            font-weight: 800;
+            text-decoration: none !important;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link-custom {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 15px;
+            border-radius: 8px;
+            color: #555;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none !important;
+            transition: .2s ease;
+        }
+
+        .nav-link-custom:hover,
+        .nav-link-custom.active {
+            background: var(--pink-light);
+            color: var(--pink);
+        }
+
+        /* Main content */
+        .main-container {
+            width: 100%;
+            max-width: 1050px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        .page-heading {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .heading-icon {
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: var(--pink-light);
+            color: var(--pink);
+            font-size: 23px;
+        }
+
+        .page-heading h1 {
+            font-size: 23px;
+            font-weight: 800;
+            margin: 0 0 5px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* Video grid */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .video-card {
+            min-width: 0;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: .2s ease;
+        }
+
+        .video-card:hover {
+            border-color: #e7b4ca;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, .05);
+            transform: translateY(-2px);
+        }
+
+        .video-header {
+            padding: 17px 18px 13px;
+        }
+
+        .video-title {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .video-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 7px;
+            color: var(--pink);
+            background: var(--pink-light);
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .video-player {
+            width: 100%;
+            display: block;
+            aspect-ratio: 16 / 9;
+            background: #151515;
+            object-fit: contain;
+        }
+
+        .video-footer {
+            padding: 12px 18px;
+            border-top: 1px solid #f0f0f0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .video-footer i {
+            color: var(--pink);
+            margin-right: 5px;
+        }
+
+        /* Empty state */
+        .empty-state {
+            grid-column: 1 / -1;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .empty-state i {
+            font-size: 43px;
+            color: #d9a0b8;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h4 {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Mobile */
+        @media (max-width: 650px) {
+            body {
+                padding-top: 75px;
+            }
+
+            .nav-inner {
+                padding: 0 10px;
+                gap: 5px;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .nav-links {
+                gap: 2px;
+            }
+
+            .nav-link-custom {
+                padding: 10px 9px;
+                font-size: 11px;
+                gap: 4px;
+            }
+
+            .nav-link-custom span {
+                display: none;
+            }
+
+            .nav-link-custom i {
+                font-size: 14px;
+            }
+
+            .main-container {
+                margin-top: 20px;
+                padding: 0 12px;
+            }
+
+            .page-heading {
+                padding: 18px;
+            }
+
+            .page-heading h1 {
+                font-size: 19px;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .video-header {
+                padding: 14px;
+            }
+
+            .video-title {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Fixed Startech Navigation -->
+    <nav class="top-navbar">
+        <div class="nav-inner">
+
+            <a href="{% url 'home' %}" class="brand">
+                <i class=""></i> Startech
+            </a>
+
+            <div class="nav-links">
+
+                <a href="{% url 'home' %}" class="nav-link-custom">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+
+                <a href="{% url 'create_post' %}" class="nav-link-custom">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Create</span>
+                </a>
+
+                <a href="{% url 'home' %}" class="nav-link-custom">
+                    <i class="fas fa-users"></i>
+                    <span>Social</span>
+                </a>
+
+                <a href="{% url 'list_files' %}" class="nav-link-custom">
+                    <i class="fas fa-folder-open"></i>
+                    <span>ROMs/TWRPs</span>
+                </a>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+
+        <section class="page-heading">
+
+            <div class="heading-icon">
+                <i class="fas fa-play-circle"></i>
+            </div>
+
+            <div>
+                <h1>Startech Web Tutorials</h1>
+                <p>Explore video tutorials and learn new technical skills.</p>
+            </div>
+
+        </section>
+
+        <!-- Video collection -->
+        <section class="video-grid">
+
+            {% for video in videos %}
+
+                <article class="video-card">
+
+                    <div class="video-header">
+
+                        <h3 class="video-title">
+                            {{ video.title }}
+                        </h3>
+
+                        <span class="video-label">
+                            <i class="fas fa-video"></i>
+                            VIDEO TUTORIAL
+                        </span>
+
+                    </div>
+
+                    <video
+                        class="video-player"
+                        controls
+                        preload="metadata"
+                        playsinline>
+
+                        <source src="{{ video.display_url }}" type="video/mp4">
+
+                        Your browser does not support the video tag.
+
+                    </video>
+
+                    <div class="video-footer">
+                        <i class="fas fa-graduation-cap"></i>
+                        Startech Learning
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-state">
+
+                    <i class="fas fa-video"></i>
+
+                    <h4>No tutorials available</h4>
+
+                    <p>New video tutorials will appear here when uploaded.</p>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

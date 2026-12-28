@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e91e83">
+    <title>Register | Startech</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --pink: #e91e83;
+            --pink-dark: #cf126f;
+            --pink-light: #fff0f8;
+            --text: #17172f;
+            --muted: #77778b;
+            --border: #eee5ec;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: linear-gradient(135deg, #fff8fc, #ffeaf5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            width: 100%;
+            background: rgba(255,255,255,.95);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 7%;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand-icon {
+            color: var(--pink);
+            font-size: 32px;
+        }
+
+        .brand span:last-child span {
+            color: var(--pink);
+        }
+
+        /* Main area */
+        .main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 45px 20px;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 460px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 38px;
+            box-shadow: 0 15px 45px rgba(120, 30, 85, .09);
+        }
+
+        .logo-circle {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--pink-light);
+            border-radius: 20px;
+            color: var(--pink);
+            font-size: 27px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .heading h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper > i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa1ad;
+            font-size: 15px;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            height: 49px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fff;
+            padding: 0 45px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text);
+            outline: none;
+            transition: .2s;
+        }
+
+        .input-wrapper input::placeholder {
+            color: #aaa4af;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(233,30,131,.09);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .toggle-password:hover {
+            color: var(--pink);
+        }
+
+        .errorlist {
+            list-style: none;
+            margin-top: 7px;
+            padding: 9px 12px;
+            border-radius: 9px;
+            background: #fff0f1;
+            color: #c62845;
+            font-size: 12px;
+        }
+
+        .errorlist li + li {
+            margin-top: 4px;
+        }
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 21px 0;
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .terms input {
+            margin-top: 3px;
+            accent-color: var(--pink);
+        }
+
+        .terms a {
+            color: var(--pink-dark);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .terms a:hover {
+            text-decoration: underline;
+        }
+
+        /* Button */
+        .register-btn {
+            width: 100%;
+            min-height: 50px;
+            border: none;
+            border-radius: 12px;
+            background: var(--pink);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: .2s;
+        }
+
+        .register-btn:hover {
+            background: var(--pink-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(233,30,131,.2);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 23px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .login-link a {
+            color: var(--pink);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 18px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            border-top: 1px solid var(--border);
+            background: rgba(255,255,255,.7);
+        }
+
+        @media (max-width: 500px) {
+            .header {
+                padding: 14px 20px;
+            }
+
+            .register-card {
+                padding: 28px 22px;
+                border-radius: 19px;
+            }
+
+            .heading h1 {
+                font-size: 25px;
+            }
+
+            .main {
+                padding: 28px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="/" class="brand">
+        <span class="brand-icon"></span>
+        <span>Star<span>tech</span></span>
+    </a>
+</header>
+
+<main class="main">
+    <section class="register-card">
+
+        <div class="logo-circle">
+            <i class="fas fa-user-plus"></i>
+        </div>
+
+        <div class="heading">
+            <h1>Create Account</h1>
+            <p>Join Startech and explore the future of technology.</p>
+        </div>
+
+        <form method="post"
+              action="{% url 'register' %}"
+              id="registerForm">
+
+            {% csrf_token %}
+
+            <!-- Username -->
+            <div class="form-group">
+                <label for="username">Username</label>
+
+                <div class="input-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input
+                        type="text"
+                        name="username"
+                        id="username"
+                        placeholder="Choose a username"
+                        value="{{ form.username.value|default:'' }}"
+                        autocomplete="username"
+                        required>
+                </div>
+
+                {% if form.username.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.username.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password1">Password</label>
+
+                <div class="input-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input
+                        type="password"
+                        name="password1"
+                        id="password1"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        required>
+
+                    <button type="button"
+                            class="toggle-password"
+                            data-target="password1"
+                            aria-label="Show password">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+
+                {% if form.password1.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.password1.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+                <label for="password2">Confirm Password</label>
+
+                <div class="input-wrapper">
+                    <i class="fas fa-shield-alt"></i>
+                    <input
+                        type="password"
+                        name="password2"
+                        id="password2"
+                        placeholder="Enter your password again"
+                        autocomplete="new-password"
+                        required>
+
+                    <button type="button"
+                            class="toggle-password"
+                            data-target="password2"
+                            aria-label="Show password">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+
+                {% if form.password2.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.password2.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <!-- Terms -->
+            <div class="terms">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">
+                    I agree to the
+                    <a href="#" id="termsLink">Terms of Service</a>
+                    and
+                    <a href="#" id="privacyLink">Privacy Policy</a>.
+                </label>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="register-btn">
+                Create Account
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <div class="login-link">
+                Already have an account?
+                <a href="{% url 'login' %}">Sign in</a>
+            </div>
+
+        </form>
+    </section>
+</main>
+
+<footer class="footer">
+    © <span id="year"></span> Startech. All rights reserved.
+</footer>
+
+<script>
+    // Password visibility
+    document.querySelectorAll('.toggle-password').forEach(button => {
+        button.addEventListener('click', () => {
+            const input = document.getElementById(button.dataset.target);
+            const icon = button.querySelector('i');
+
+            const showPassword = input.type === 'password';
+            input.type = showPassword ? 'text' : 'password';
+
+            icon.classList.toggle('fa-eye', !showPassword);
+            icon.classList.toggle('fa-eye-slash', showPassword);
+
+            button.setAttribute(
+                'aria-label',
+                showPassword ? 'Hide password' : 'Show password'
+            );
+        });
+    });
+
+    // Confirm password validation
+    document.getElementById('registerForm').addEventListener('submit', function(event) {
+        const password1 = document.getElementById('password1');
+        const password2 = document.getElementById('password2');
+
+        if (password1.value !== password2.value) {
+            event.preventDefault();
+            password2.setCustomValidity('Passwords do not match.');
+            password2.reportValidity();
+        } else {
+            password2.setCustomValidity('');
+        }
+    });
+
+    document.getElementById('password2').addEventListener('input', function() {
+        this.setCustomValidity('');
+    });
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

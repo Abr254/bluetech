@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e91e83">
+    <title>Startech | Community Feed</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --pink: #e91e83;
+            --pink-dark: #cf126f;
+            --pink-light: #fff0f8;
+            --text: #17172f;
+            --muted: #77778b;
+            --border: #eee5ec;
+            --white: #ffffff;
+            --background: #fff8fc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 2px solid var(--border);
+            padding: 10px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand-icon {
+            color: var(--pink);
+            font-size: 30px;
+        }
+
+        .brand span:last-child span {
+            color: var(--pink);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 13px;
+            border-radius: 10px;
+            transition: .2s;
+            white-space: nowrap;
+        }
+
+        .nav-link i {
+            margin-right: 6px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--pink-light);
+            color: var(--pink);
+        }
+
+        .create-btn {
+            background: var(--pink);
+            color: white;
+            padding: 11px 17px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
+            white-space: nowrap;
+        }
+
+        .create-btn:hover {
+            background: var(--pink-dark);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* Main layout */
+        .main-container {
+            width: 100%;
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .welcome-section {
+            margin-bottom: 25px;
+        }
+
+        .welcome-section h1 {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 7px;
+        }
+
+        .welcome-section h1 span {
+            color: var(--pink);
+        }
+
+        .welcome-section p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Create post prompt */
+        .post-prompt {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 17px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(30, 20, 40, .025);
+        }
+
+        .prompt-icon {
+            width: 43px;
+            height: 43px;
+            flex-shrink: 0;
+            border-radius: 13px;
+            background: var(--pink-light);
+            color: var(--pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        .prompt-text {
+            flex: 1;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .prompt-action {
+            color: var(--pink);
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .prompt-action:hover {
+            color: var(--pink-dark);
+        }
+
+        /* Post card */
+        .post {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(30, 20, 40, .025);
+            transition: .2s;
+        }
+
+        .post:hover {
+            box-shadow: 0 8px 25px rgba(120, 30, 85, .07);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .author-avatar {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            background: var(--pink-light);
+            color: var(--pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+        }
+
+        .author-info h3 {
+            font-size: 14px;
+            font-weight: 750;
+            margin-bottom: 4px;
+        }
+
+        .author-info p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .post-label {
+            margin-left: auto;
+            color: var(--pink);
+            background: var(--pink-light);
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        /* Post content */
+        .post-content {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #39394d;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        /* Code block */
+        .code-sample {
+            margin-top: 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f8f7fa;
+        }
+
+        .code-header {
+            padding: 10px 14px;
+            background: #f0edf2;
+            font-size: 12px;
+            font-weight: 700;
+            color: #656073;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .code-header i {
+            color: var(--pink);
+        }
+
+        .code-sample pre {
+            padding: 15px;
+            margin: 0;
+            overflow-x: auto;
+            font-size: 12px;
+            line-height: 1.7;
+            font-family: Consolas, Monaco, monospace;
+            color: #343449;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* Post media */
+        .media {
+            margin-top: 17px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .media img,
+        .media video {
+            display: block;
+            width: 100%;
+            max-height: 450px;
+            object-fit: contain;
+            background: #f8f5f8;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 55px 20px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .empty-state i {
+            color: #f3a4ce;
+            font-size: 43px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 50px;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .header {
+                padding: 13px 17px;
+                flex-wrap: wrap;
+            }
+
+            .brand {
+                font-size: 21px;
+            }
+
+            .nav-links {
+                width: 90%;
+                justify-content: space-between;
+                overflow-x: auto;
+                padding-bottom: 3px;
+            }
+
+            .nav-link {
+                padding: 9px 8px;
+                font-size: 11px;
+            }
+
+            .nav-link i {
+                margin-right: 4px;
+            }
+
+            .header > .create-btn {
+                display: none;
+            }
+
+            .main-container {
+                margin: 25px auto;
+                padding: 0 13px;
+            }
+
+            .welcome-section h1 {
+                font-size: 23px;
+            }
+
+            .post {
+                padding: 16px;
+                border-radius: 13px;
+            }
+
+            .post-label {
+                display: none;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .nav-link {
+                font-size: 10px;
+                padding: 8px 5px;
+            }
+
+            .prompt-text {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<header class="header">
+
+    <a href="{% url 'home' %}" class="brand">
+        <span class="brand-icon"></span>
+        <span>Star<span>tech</span></span>
+    </a>
+
+    <nav class="nav-links">
+
+        <a href="{% url 'home' %}" class="nav-link active">
+            <i class="fas fa-home"></i> Home
+        </a>
+
+        <a href="{% url 'create_post' %}" class="nav-link">
+            <i class="fas fa-plus-circle"></i> Create
+        </a>
+
+        <a href="{% url 'list_files' %}" class="nav-link">
+            <i class="fas fa-folder"></i> Docs
+        </a>
+
+        <a href="{% url 'member' %}" class="nav-link">
+            <i class="fas fa-users"></i> Profiles
+        </a>
+
+    </nav>
+
+    <a href="{% url 'create_post' %}" class="create-btn">
+        <i class="fas fa-plus"></i> New Post
+    </a>
+
+</header>
+
+<!-- Main content -->
+<main class="main-container">
+
+    <section class="welcome-section">
+        <h1>Explore the <span>Community.</span></h1>
+        <p>Discover ideas, share knowledge and connect with the Startech community.</p>
+    </section>
+
+    <!-- Create post prompt -->
+    <div class="post-prompt">
+
+        <div class="prompt-icon">
+            <i class="fas fa-pen"></i>
+        </div>
+
+        <div class="prompt-text">
+            Have something interesting to share?
+        </div>
+
+        <a href="{% url 'create_post' %}" class="prompt-action">
+            Write a post <i class="fas fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+    <!-- Posts feed -->
+    <section class="posts">
+
+        {% for post in posts %}
+
+            <article class="post">
+
+                <div class="post-header">
+
+                    <div class="author-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="author-info">
+                        <h3>{{ post.user.username }}</h3>
+                        <p>Startech Community Member</p>
+                    </div>
+
+                    <span class="post-label">
+                        <i class="fas fa-star"></i> Community
+                    </span>
+
+                </div>
+
+                <!-- Post content -->
+                {% if post.content %}
+                    <div class="post-content">{{ post.content }}</div>
+                {% endif %}
+
+                <!-- Code sample -->
+                {% if post.code_sample %}
+                    <div class="code-sample">
+
+                        <div class="code-header">
+                            <i class="fas fa-code"></i>
+                            Code Sample
+                        </div>
+
+                        <pre>{{ post.code_sample.code }}</pre>
+
+                    </div>
+                {% endif %}
+
+                <!-- Images and videos -->
+                {% if post.media.all %}
+                    <div class="media">
+
+                        {% for media in post.media.all %}
+
+                            {% if media.media_type == 'image' %}
+
+                                <img
+                                    src="{{ media.display_url }}"
+                                    alt="Post image"
+                                    loading="lazy">
+
+                            {% elif media.media_type == 'video' %}
+
+                                <video controls preload="metadata">
+                                    <source
+                                        src="{{ media.display_url }}"
+                                        type="video/mp4">
+
+                                    Your browser does not support video playback.
+                                </video>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+                {% endif %}
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-state">
+
+                <i class="far fa-comments"></i>
+
+                <h3>No posts yet</h3>
+
+                <p>Be the first to share something with the Startech community.</p>
+
+                <a href="{% url 'create_post' %}" class="create-btn">
+                    <i class="fas fa-plus"></i> Create First Post
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    © <span id="year"></span> Startech. All rights reserved.
+</footer>
+
+<script>
+    document.getElementById('year').textContent =
+        new Date().getFullYear();
+</script>
+
+</body>
+</html>

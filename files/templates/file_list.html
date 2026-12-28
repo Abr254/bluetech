@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#ffffff">
+    <title>Files | Startech</title>
+
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #b92b65;
+            --pink-dark: #96204f;
+            --pink-light: #fff0f5;
+            --background: #f7f7f8;
+            --text: #282829;
+            --muted: #777;
+            --border: #e8e8e8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding-top: 82px;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        /* Navigation */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 68px;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-inner {
+            width: 100%;
+            max-width: 1150px;
+            margin: auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            color: var(--pink);
+            font-size: 24px;
+            font-weight: 800;
+            text-decoration: none !important;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link-custom {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 15px;
+            border-radius: 8px;
+            color: #555;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none !important;
+            transition: .2s ease;
+        }
+
+        .nav-link-custom:hover,
+        .nav-link-custom.active {
+            background: var(--pink-light);
+            color: var(--pink);
+        }
+
+        /* Main content */
+        .main-container {
+            width: 100%;
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        .page-heading {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .heading-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .heading-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: var(--pink-light);
+            color: var(--pink);
+            font-size: 23px;
+        }
+
+        .page-heading h2 {
+            font-size: 23px;
+            font-weight: 800;
+            margin: 0 0 5px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* Document cards */
+        .document-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .document-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 13px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: .2s ease;
+        }
+
+        .document-card:hover {
+            border-color: #e7b4ca;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .045);
+            transform: translateY(-2px);
+        }
+
+        .file-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--pink-light);
+            color: var(--pink);
+            border-radius: 10px;
+            font-size: 21px;
+        }
+
+        .document-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .document-title {
+            display: block;
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .document-description {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .file-name {
+            display: block;
+            color: #888;
+            font-size: 12px;
+            margin-top: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .download-link {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: var(--pink-light);
+            color: var(--pink);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none !important;
+            transition: .2s ease;
+        }
+
+        .download-link:hover {
+            background: var(--pink);
+            color: #fff;
+        }
+
+        /* Empty state */
+        .empty-state {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .empty-state i {
+            font-size: 42px;
+            color: #d9a0b8;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h4 {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            body {
+                padding-top: 75px;
+            }
+
+            .nav-inner {
+                padding: 0 10px;
+                gap: 5px;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .nav-links {
+                gap: 2px;
+            }
+
+            .nav-link-custom {
+                padding: 10px 9px;
+                font-size: 11px;
+                gap: 4px;
+            }
+
+            .nav-link-custom i {
+                font-size: 14px;
+            }
+
+            .nav-link-custom span {
+                display: none;
+            }
+
+            .main-container {
+                margin-top: 20px;
+                padding: 0 12px;
+            }
+
+            .page-heading {
+                padding: 18px;
+            }
+
+            .page-heading h2 {
+                font-size: 20px;
+            }
+
+            .document-card {
+                padding: 14px;
+                gap: 10px;
+            }
+
+            .file-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 17px;
+            }
+
+            .document-title {
+                font-size: 13px;
+            }
+
+            .download-link {
+                padding: 9px;
+                font-size: 11px;
+            }
+
+            .download-link span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Fixed Navigation -->
+    <nav class="top-navbar">
+        <div class="nav-inner">
+
+            <a href="{% url 'home' %}" class="brand">
+                <i class=""></i> Startech
+            </a>
+
+            <div class="nav-links">
+
+                <a href="{% url 'home' %}" class="nav-link-custom">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+
+                <a href="{% url 'create_post' %}" class="nav-link-custom">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Create</span>
+                </a>
+
+                <a href="{% url 'home' %}" class="nav-link-custom">
+                    <i class="fas fa-users"></i>
+                    <span>Social</span>
+                </a>
+
+                <a href="{% url 'video_list' %}" class="nav-link-custom">
+                    <i class="fas fa-video"></i>
+                    <span>Tutorials</span>
+                </a>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+
+        <section class="page-heading">
+            <div class="heading-content">
+
+                <div class="heading-icon">
+                    <i class="fas fa-folder-open"></i>
+                </div>
+
+                <div>
+                    <h2>Shared Files</h2>
+                    <p>Browse and download available documents.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Documents -->
+        <ul class="document-list">
+
+            {% for document in documents %}
+
+                <li class="document-card">
+
+                    <div class="file-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+
+                    <div class="document-info">
+
+                        <strong class="document-title">
+                            {{ document.title }}
+                        </strong>
+
+                        {% if document.description %}
+                            <p class="document-description">
+                                {{ document.description }}
+                            </p>
+                        {% endif %}
+
+                        <span class="file-name">
+                            <i class="fas fa-paperclip"></i>
+                            {{ document.file.name }}
+                        </span>
+
+                    </div>
+
+                    <a href="{% url 'download_file' document.id %}"
+                       class="download-link">
+
+                        <i class="fas fa-download"></i>
+                        <span>Download</span>
+
+                    </a>
+
+                </li>
+
+            {% empty %}
+
+                <li class="empty-state">
+
+                    <i class="fas fa-folder-open"></i>
+
+                    <h4>No files available</h4>
+
+                    <p>Uploaded documents will appear here.</p>
+
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.7/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>
