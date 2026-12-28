@@ -24,7 +24,7 @@ LOGOUT_REDIRECT_URL = 'login'  # Redirect after logout
 SECRET_KEY = 'django-insecure-^lg-&fk-a+4=@!72e4h4(=amzd&0vyletl(rf95+^&dso1x62c'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False 
+DEBUG = True 
 ALLOWED_HOSTS = ['https://bluetech-gpye.onrender.com']
 # Load a local .env file from the directory containing manage.py.
 # Environment variables already set by the host take precedence.
